@@ -1,35 +1,49 @@
+// @ts-check
 
-document.addEventListener("DOMContentLoaded", function () {
+/**
+ * @file Initializes the application, sets up event listeners and initial UI state.
+ */
 
-  const categoryButtons = document.getElementById('category-buttons');
+/**
+ * Sets up the category filter buttons in the UI.
+ * Creates an "All" button and then a button for each unique category.
+ * @returns {void}
+ */
+function setupCategoryButtons() {
+    const categoryContainer = document.getElementById('category-buttons');
+    if (!categoryContainer) {
+        console.error("Category buttons container (#category-buttons) not found in DOM.");
+        return;
+    }
 
-  // All button
-  const allButton = document.createElement('button');
+    // Create and add the "All" button
+    let allButton = document.createElement('button');
+    allButton.className = 'category-btn active'; // "All" is active by default
+    allButton.textContent = 'All';
+    allButton.dataset.category = 'all';
+    allButton.onclick = () => filterByCategory('all');
+    categoryContainer.appendChild(allButton);
 
-  allButton.className = 'category-btn active';
-  allButton.textContent = 'All';
+    // Create and add a button for each category from the global 'categories' array
+    categories.forEach(category => { // 'categories' is globally available from menu-data.js
+        const button = document.createElement('button');
+        button.className = 'category-btn';
+        button.textContent = category;
+        button.dataset.category = category;
+        button.onclick = () => filterByCategory(category);
+        categoryContainer.appendChild(button);
+    });
+}
 
-  allButton.setAttribute('data-category', 'all');
+/**
+ * Main application initializer.
+ * This function is called once the DOM is fully loaded.
+ * @returns {void}
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    setupCategoryButtons(); // Set up the category filter buttons
 
-  allButton.onclick = () => filterByCategory('all');
+    filterByCategory('all'); // Display the initial menu (all items)
 
-  categoryButtons.appendChild(allButton);
-
-  // Other category buttons
-  categories.forEach(arg => {
-
-    const categoryBtn = document.createElement('button');
-
-    categoryBtn.textContent = arg;
-    categoryBtn.className = 'category-btn';
-
-    categoryBtn.setAttribute('data-category', arg);
-
-    categoryBtn.onclick = () => filterByCategory(arg);
-
-    categoryButtons.appendChild(categoryBtn);
-  });
-
-  filterByCategory('all');
-
+    updateCartDisplay(); // Ensure the cart displays its initial state (e.g., "empty")
 });

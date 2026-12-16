@@ -1,0 +1,48 @@
+<!-- tests.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <title>BiteBridge Test Suite</title>
+   <link rel="stylesheet" href="../css/style.css"> <!-- Optional: for any UI test elements -->
+   <!-- Test Framework -->
+   <script src="./setup.js"></script>
+
+   <!-- Application Code (Order Matters!) -->
+   <!-- These make your app's functions available to the tests -->
+   <script src="../js/modules/errors.js"></script>
+   <script src="../js/data/menu-data.js"></script>
+   <script src="../js/modules/cart.js"></script>
+   <script src="../js/modules/menu.js"></script>
+
+   <!-- app.js might not be needed if it only contains DOMContentLoaded setup not directly tested here -->
+
+   <!-- Your Test Files (will be created in this lab) -->
+   <script src="./cart.test.js"></script>
+   <script src="./menu.test.js"></script>
+</head>
+
+<body>
+   <h1>BiteBridge Test Runner</h1>
+   <div id="test-results">
+       <!-- Test results can be output here by the framework or console -->
+   </div>
+   <div id="app-container-for-dom-tests" style="display: none;">
+       <!-- Minimal DOM structure for testing menu filtering, if needed -->
+       <div id="category-buttons"></div>
+       <div id="menu-items"></div>
+   </div>
+
+   <script>
+       // Ensure runTests() is called after all test files are loaded
+       // window.onload = function() {
+       //     runTests(); // Or trigger via a button
+       // };
+       // For simplicity, tests will log to console. runTests() can be called manually from console.
+       console.log("Open browser console to see test outputs. Type runTests() to execute.");
+   </script>
+</body>
+
+</html>
+
